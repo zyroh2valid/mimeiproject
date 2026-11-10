@@ -36,6 +36,7 @@ import { onCourseOverlay, paintCourseInto, unfoldUnit } from './course.js';
 import { deskNow, motionNow, reducedOS, sceneNow } from './desktop.js';
 import { lendBarMiddle, repaintBarMiddle } from './bar.js';
 import { Margins } from './margins.js';
+import { railRoom } from './district.js';
 
 const p2 = n => String(n).padStart(2, '0');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -47,7 +48,7 @@ let els = {};
 let margins = null;
 let lastWs = 0, minute = '', outlineKey = '', lampTimer = 0, litTimer = 0, arriveTimer = 0;
 let drawer = !!state.scripts;            // the scripts are out (kept across visits)
-const geo = { sw: 0, sh: 0, g: 14, pw: 0, bw: 0, px: 0, pxOpen: 0, bx: 0, mode: 'side', outline: true };
+const geo = { sw: 0, sh: 0, g: 14, pw: 0, bw: 0, px: 0, pxOpen: 0, bx: 0, mode: 'side', outline: true, rail: 0 };
 const q = sel => root && root.querySelector(sel);
 
 /* ── the skeleton ─────────────────────────────────────────────────────────── */
@@ -185,12 +186,13 @@ function layout() {
   let mode = 'side', pw = Math.min(1040, sw - 3 * g - bw);
   if (pw < 760) { mode = 'over'; pw = Math.min(1040, sw - 2 * g); }
   pw = Math.round(pw);
-  const px = Math.round((sw - pw) / 2);
+  const rail = mode === 'side' ? railRoom() : 0;   // the district's tiles keep the right edge (ui/district.js)
+  const px = Math.round((sw - rail - pw) / 2);
   const group = pw + g + bw;
   const pxOpen = mode === 'side' ? Math.round(Math.max(g, (sw - group) / 2)) : px;
   const bx = mode === 'side' ? pxOpen + pw + g : sw - g - Math.min(bw, sw - 2 * g);
   const outline = pw >= 720;
-  Object.assign(geo, { sw, sh, g, pw, bw: Math.min(bw, sw - 2 * g), px, pxOpen, bx, mode, outline });
+  Object.assign(geo, { sw, sh, g, pw, bw: Math.min(bw, sw - 2 * g), px, pxOpen, bx, mode, outline, rail });
   const s = root.style;
   s.setProperty('--g', `${g}px`);
   s.setProperty('--pw', `${pw}px`);
@@ -209,7 +211,7 @@ function layout() {
 function hole() {
   if (!margins || !geo.sw) return;
   const x0 = drawer ? Math.min(geo.pxOpen, geo.bx) : geo.px;
-  const x1 = drawer ? Math.max(geo.pxOpen + geo.pw, geo.bx + geo.bw) : geo.px + geo.pw;
+  const x1 = drawer ? Math.max(geo.pxOpen + geo.pw, geo.bx + geo.bw) : geo.rail ? geo.sw - geo.g : geo.px + geo.pw;
   margins.layout({ vw: geo.sw, vh: geo.sh, hole: { x0, y0: geo.g, x1, y1: geo.sh - geo.g }, feather: 36 });
 }
 let holeTimer = 0;
@@ -399,7 +401,8 @@ function openCourse() {
   const input = overlay.querySelector('#st-course-q');
   const focus = () => { if (courseOpen && input) { input.focus(); input.select(); } };
   focus();
-  setTimeout(focus, 120);          // the launcher hands focus back as it closes
+  /* the launcher hands focus back as it closes; someone already moving in the list keeps their place */
+  setTimeout(() => { if (!overlay.contains(document.activeElement)) focus(); }, 120);
 }
 
 function closeCourse() {
@@ -576,7 +579,7 @@ export const studyReport = () => {
     },
     scene: sceneNow(),
     motion: still() ? 'still' : motionNow(),
-    geo: { pw: geo.pw, bw: geo.bw, px: geo.px, pxOpen: geo.pxOpen, bx: geo.bx, g: geo.g, mode: geo.mode },
+    geo: { pw: geo.pw, bw: geo.bw, px: geo.px, pxOpen: geo.pxOpen, bx: geo.bx, g: geo.g, mode: geo.mode, rail: geo.rail },
     weather: margins ? margins.report() : null,
   };
 };

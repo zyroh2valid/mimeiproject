@@ -1,0 +1,220 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   MIMEI · 44 DISTRICT · WORKSPACES 2 AND 3
+   Loaded after 43-glass. The lessons and the manual move into the district from
+   moodboard/v5-chrome-soft-club/08-cyber-city-billboards: teal-black glass, aqua
+   window light, the mark as a white hologram and one red sign. Agreed in
+   moodboard/v11-district/BUILD.md. The desk (1) and settings (4) are untouched.
+
+   The cab's tokens are set again on <body> for these two workspaces, and the
+   study's own on #study, so everything that reads them follows. The aqua takes
+   the lamp's place here (the edge of the pane in front, the step you are on, the
+   caret); red is the sign and nothing else. Ice is the same district by day.
+   ui/district.js builds the rail (#district): the hologram, the man pages on
+   workspace 3, the sign.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+body:is([data-ws='2'], [data-ws='3']) {
+  --dz-acc: #7fe9e4;
+  --dz-acc-rgb: 127, 233, 228;
+  --dz-acc-2: #a6d4ff;
+  --dz-holo: #eefcff;
+  --dz-hot: #d21f3c;                      /* white on it is 5.2:1 */
+  --dz-hot-ink: #ffffff;
+  --dz-tile: rgba(5, 20, 26, .72);
+  --dz-edge: rgba(190, 250, 250, .1);
+  --dz-wash:
+    radial-gradient(120% 90% at 72% 8%, rgba(20, 110, 120, .34), rgba(20, 110, 120, 0) 60%),
+    linear-gradient(180deg, rgba(2, 18, 24, .25), rgba(1, 8, 12, .6));
+  --dz-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --dz-rail: 300px;
+
+  --lamp: #9ff3ef;
+  --lamp-rgb: 159, 243, 239;
+  --lamp-glow: 0 0 6px rgba(159, 243, 239, .8), 0 0 18px rgba(127, 233, 228, .35);
+  --caret: var(--lamp);
+  --pane: rgba(3, 13, 17, .76);
+  --pane-glass: rgba(3, 13, 17, .66);
+  --pane-solid: #050f13;
+  --line: rgba(150, 232, 236, .17);
+  --line-2: rgba(150, 232, 236, .09);
+  --accent-2: #a6d4ff;
+  --kw: #7fe9e4; --str: #a6d4ff; --num: #ffd9a0; --fn: #eefcff;
+  --r-lg: 14px;
+}
+:root[data-scene='ice'] body:is([data-ws='2'], [data-ws='3']) {
+  --dz-acc: #0b6f74;                      /* 5.5:1 on the light glass */
+  --dz-acc-rgb: 11, 111, 116;
+  --dz-acc-2: #2a5f8f;
+  --dz-holo: #0b5258;
+  --dz-tile: rgba(244, 249, 250, .78);
+  --dz-edge: rgba(255, 255, 255, .8);
+  --dz-wash:
+    radial-gradient(120% 90% at 72% 8%, rgba(120, 205, 210, .3), rgba(120, 205, 210, 0) 60%),
+    linear-gradient(180deg, rgba(226, 244, 246, .2), rgba(226, 244, 246, .34));
+
+  --lamp: #0b6f74;
+  --lamp-rgb: 11, 111, 116;
+  --lamp-glow: 0 0 6px rgba(11, 111, 116, .5), 0 0 14px rgba(11, 111, 116, .2);
+  --pane: rgba(244, 249, 250, .82);
+  --pane-glass: rgba(244, 249, 250, .72);
+  --pane-solid: #f2f7f8;
+  --line: rgba(11, 80, 90, .18);
+  --line-2: rgba(11, 80, 90, .09);
+  --accent-2: #2a5f8f;
+  --kw: #0b6f74; --str: #2a5f8f; --num: #8a4b0c; --fn: #1b2430;
+}
+body[data-ws='2'] #study.study {
+  --line: rgba(150, 232, 236, .17);
+  --line-2: rgba(150, 232, 236, .09);
+  --well: rgba(1, 8, 11, .5);
+  --kw: #7fe9e4; --str: #a6d4ff; --num: #ffd9a0; --fn: #eefcff;
+}
+:root[data-scene='ice'] body[data-ws='2'] #study.study {
+  --line: rgba(11, 80, 90, .18);
+  --line-2: rgba(11, 80, 90, .09);
+  --well: rgba(255, 255, 255, .6);
+  --kw: #0b6f74; --str: #2a5f8f; --num: #8a4b0c; --fn: #1b2430;
+}
+
+/* ── the city takes the district's colour, and keeps its blur ─────────────── */
+body:is([data-ws='2'], [data-ws='3']) #wall::after {
+  content: ''; position: absolute; inset: 0; background: var(--dz-wash); pointer-events: none;
+}
+
+/* ── the bar ──────────────────────────────────────────────────────────────── */
+body:is([data-ws='2'], [data-ws='3']) #bar {
+  border-bottom-color: var(--line);
+  background: linear-gradient(180deg, rgba(3, 13, 17, .84), rgba(3, 13, 17, .62));
+}
+:root[data-scene='ice'] body:is([data-ws='2'], [data-ws='3']) #bar { background: linear-gradient(180deg, rgba(244, 249, 250, .88), rgba(244, 249, 250, .68)); }
+body:is([data-ws='2'], [data-ws='3']) #bar .ws[aria-current='page'] .num,
+body:is([data-ws='2'], [data-ws='3']) #bar .ws[aria-current='page'] .ws-name { color: var(--dz-acc); }
+body:is([data-ws='2'], [data-ws='3']) #bar .ws[aria-current='page']::after { background: var(--dz-acc); }
+body:is([data-ws='2'], [data-ws='3']) #bar-cps .v { color: var(--dz-acc); }
+
+/* ── the lesson: a carved title, aqua for the things that are yours ───────── */
+body[data-ws='2'] #study .doc h1 {
+  font-family: var(--dz-serif); font-weight: 400; font-size: clamp(44px, calc(56px * var(--u)), 60px); line-height: 1.02; letter-spacing: -.005em;
+}
+body[data-ws='2'] #study .rd-n { color: var(--dz-acc); }
+body[data-ws='2'] #study .key-idea, body[data-ws='2'] #study .recap { border-left-color: var(--dz-acc); }
+body[data-ws='2'] #study .key-idea .ki-lbl, body[data-ws='2'] #study .recap .rc-lbl { color: var(--dz-acc); }
+body[data-ws='2'] #study .ro-tonight .bar i { background: var(--dz-acc); }
+
+/* ── the rail ─────────────────────────────────────────────────────────────── */
+#district {
+  position: fixed; top: calc(var(--bar-h) + 14px); right: 14px; bottom: 14px; z-index: 2;
+  display: none; flex-direction: column; gap: 14px; box-sizing: border-box; width: var(--dz-rail);
+  font: 400 13px/1.45 var(--c-ui); color: var(--fg-2);
+  transition: opacity .26s ease, transform .46s cubic-bezier(.22, .68, .16, 1), visibility 0s;
+}
+@media (min-width: 1240px) {
+  body:is([data-ws='2'], [data-ws='3']):not(.stack) #district { display: flex; }
+  /* workspace 3: the windows tile in what is left of the seat */
+  body[data-ws='3']:not(.stack) #shell { padding-right: calc(var(--dz-rail) + 14px); }
+}
+/* the scripts drawer and the course overlay take the rail's place */
+body[data-ws='2'] #shell:has(#study.bench-out) > #district,
+body[data-ws='2'] #shell:has(#study.course-up) > #district {
+  opacity: 0; visibility: hidden; transform: translateX(24px); pointer-events: none;
+  transition: opacity .2s ease, transform .46s cubic-bezier(.22, .68, .16, 1), visibility 0s linear .46s;
+}
+#district.still { transition: none; }
+
+.dz {
+  position: relative; flex: none; overflow: hidden; box-sizing: border-box; margin: 0; padding: 16px 18px;
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--dz-tile);
+  box-shadow: inset 0 1px 0 var(--dz-edge), var(--shadow);
+}
+:root[data-fx='3'] .dz { -webkit-backdrop-filter: blur(var(--glass-blur-deep)) saturate(var(--glass-sat)); backdrop-filter: blur(var(--glass-blur-deep)) saturate(var(--glass-sat)); }
+.dz .k, .dz header, .dz-count span, .dz-id span, .dz .f, .dz-unit .v {
+  font: 500 11px/1.3 var(--c-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-3);
+}
+
+/* ── the hologram: the mark in standing light ─────────────────────────────── */
+.dz-holo { flex: 1 1 0; min-height: 300px; display: flex; flex-direction: column; padding: 18px 20px 20px; }
+body[data-ws='3'] .dz-holo { flex: none; height: 340px; min-height: 0; }
+body[data-ws='3'] .dz-id { margin-top: 12px; }
+body[data-ws='3'] .dz-count { margin-top: 14px; padding-top: 12px; }
+.dz-holo::before {                        /* the light it throws on the glass */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(70% 46% at 50% 34%, rgba(var(--dz-acc-rgb), .2), rgba(var(--dz-acc-rgb), 0) 72%),
+    repeating-linear-gradient(0deg, rgba(var(--dz-acc-rgb), .035) 0 1px, rgba(var(--dz-acc-rgb), 0) 1px 4px);
+}
+.dz-beam { position: relative; flex: 1 1 0; min-height: 96px; display: grid; place-items: center; }
+.dz-mark {
+  grid-area: 1 / 1; position: relative; height: min(84%, 270px); aspect-ratio: 240 / 284;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, .95) 50%, rgba(255, 255, 255, 0) 58%) 0 120% / 100% 300% no-repeat,
+    repeating-linear-gradient(0deg, var(--dz-holo) 0 2px, rgba(var(--dz-acc-rgb), .42) 2px 4px);
+  -webkit-mask: url(../assets/crane/mark-snow.webp) center / contain no-repeat; mask: url(../assets/crane/mark-snow.webp) center / contain no-repeat;
+  filter: drop-shadow(0 0 8px rgba(var(--dz-acc-rgb), .9)) drop-shadow(0 0 26px rgba(var(--dz-acc-rgb), .5));
+  animation: dz-sweep 7s linear infinite, dz-flicker 5.3s steps(1, end) infinite;
+}
+.dz-mark.ghost {                          /* the red edge of a split beam */
+  background: var(--dz-hot); filter: none; opacity: .5; transform: translateX(3px);
+  animation: dz-split 5.3s steps(1, end) infinite;
+}
+.dz-cone {
+  grid-area: 1 / 1; align-self: stretch; justify-self: center; width: 78%;
+  background: linear-gradient(0deg, rgba(var(--dz-acc-rgb), .2), rgba(var(--dz-acc-rgb), 0) 82%);
+  clip-path: polygon(34% 100%, 66% 100%, 100% 0, 0 0);
+}
+.dz-base {
+  grid-area: 1 / 1; align-self: end; width: 46%; height: 10px; margin-bottom: -5px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .9), rgba(var(--dz-acc-rgb), .55) 45%, rgba(var(--dz-acc-rgb), 0));
+}
+:root[data-scene='ice'] .dz-base { background: radial-gradient(closest-side, rgba(var(--dz-acc-rgb), .7), rgba(var(--dz-acc-rgb), 0)); }
+:root[data-scene='ice'] .dz-mark { filter: drop-shadow(0 0 10px rgba(var(--dz-acc-rgb), .35)); }
+@keyframes dz-sweep { from { background-position: 0 120%, 0 0; } to { background-position: 0 -20%, 0 0; } }
+@keyframes dz-flicker { 0%, 100% { opacity: 1; } 47% { opacity: .82; } 48% { opacity: 1; } 81% { opacity: .9; } 82% { opacity: 1; } }
+@keyframes dz-split { 0%, 100% { transform: translateX(3px); } 47% { transform: translateX(7px); } 48% { transform: translateX(3px); } 81% { transform: translateX(-2px); } 82% { transform: translateX(3px); } }
+#district.still .dz-mark, :root[data-fx='0'] .dz-mark, :root[data-fx='1'] .dz-mark { animation: none; }
+@media (prefers-reduced-motion: reduce) { .dz-mark { animation: none; } #district { transition: none; } }
+
+.dz-id { position: relative; margin-top: 18px; text-align: center; }
+.dz-id b { display: block; font: 400 34px/1 var(--dz-serif); letter-spacing: .2em; text-indent: .2em; text-transform: uppercase; color: var(--fg); }
+.dz-id span { display: block; margin-top: 8px; letter-spacing: .1em; text-transform: none; }
+.dz-count { position: relative; display: flex; align-items: baseline; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line-2); }
+.dz-count b { font: 200 56px/1 var(--c-ui); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--dz-acc); }
+.dz-count span { letter-spacing: .1em; }
+.dz-unit { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; margin-top: 14px; }
+.dz-unit .k { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: .1em; }
+.dz-unit .v { letter-spacing: .04em; color: var(--fg-2); }
+.dz-meter { grid-column: 1 / -1; display: block; height: 3px; overflow: hidden; border-radius: 3px; background: var(--line); }
+.dz-meter i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--dz-acc), var(--dz-acc-2)); transition: width .6s ease; }
+
+/* ── the man pages (workspace 3) ──────────────────────────────────────────── */
+.dz-pages { display: none; flex: 1 1 0; min-height: 0; flex-direction: column; padding: 14px 8px 8px; }
+body[data-ws='3'] .dz-pages { display: flex; }
+.dz-pages header { display: flex; justify-content: space-between; padding: 0 10px 8px; }
+.dz-pages ol { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0; list-style: none; scrollbar-width: thin; }
+.dz-pages button {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: baseline; gap: 8px; box-sizing: border-box; width: 100%; margin: 0; padding: 6px 10px;
+  border: 0; border-radius: 8px; background: none; cursor: pointer; text-align: left; font: 400 13px/1.4 var(--c-ui); color: var(--fg-2);
+  transition: background-color .15s ease, color .15s ease;
+}
+.dz-pages button .n, .dz-pages button .u { font: 500 11px/1.4 var(--c-mono); letter-spacing: .04em; color: var(--fg-4); }
+.dz-pages button .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dz-pages button:hover { background: var(--surface-2); color: var(--fg); }
+.dz-pages button[aria-current] { background: rgba(var(--dz-acc-rgb), .12); color: var(--fg); }
+.dz-pages button[aria-current] .n { color: var(--dz-acc); }
+.dz-pages :focus-visible { outline-offset: -2px; }
+
+/* ── the sign: the one red light ──────────────────────────────────────────── */
+.dz-sign {
+  display: grid; gap: 8px; width: 100%; padding: 16px 18px 14px; cursor: pointer; text-align: left;
+  border-color: transparent; background: var(--dz-hot); color: var(--dz-hot-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 0 46px -12px var(--dz-hot), var(--shadow);
+  transition: filter .15s ease, transform .15s ease;
+}
+.dz-sign[hidden] { display: none; }
+.dz-sign:hover { filter: brightness(1.08); }
+.dz-sign:active { transform: translateY(1px); }
+.dz-sign .k, .dz-sign .f { color: var(--dz-hot-ink); }
+.dz-sign .t { font: 400 28px/1.06 var(--dz-serif); letter-spacing: .005em; text-wrap: balance; }
+.dz-sign .f { display: flex; justify-content: space-between; gap: 10px; letter-spacing: .08em; }
+.dz-sign:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+@media print { #district { display: none !important; } }

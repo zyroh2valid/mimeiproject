@@ -1,7 +1,14 @@
 # Handoff — MIMEI
 
-**Updated:** 2026-11-05
+**Updated:** 2026-11-10
 **Status:**
+- Workspaces 2 and 3 are **the district** (`moodboard/v11-district/BUILD.md`):
+  the study and the cab in teal glass with aqua in the lamp's place, one red
+  sign, and a rail of tiles down the right edge (`src/ui/district.js`,
+  `styles/44-district.css`): the 未 hologram with the checkpoints reached, the
+  man pages on workspace 3, and the sign. The terminal now opens beside the
+  manual by default. The desk and settings are unchanged. Everything below
+  about the study and the cab still describes their structure.
 - Workspaces 3 and 4 are **the cab** (`moodboard/v9-cab/BUILD.md`): the
   manual, the terminal, the files and settings on panes of glass over the
   desk's city, out of focus, in tonight's scene. Night and Late are dark,
@@ -95,6 +102,10 @@ agreed on 5 Nov 2026, and `moodboard/v10-study/BUILD.md` has the lessons'
   the old desk panels and their tests, the old visual baselines; with the
   cab, the rail (`src/ui/rail.js`) and the skull-garden wall. They are in
   the git history.
+- 242 tests in 19 specs (10 Nov 2026, Linux Chromium, no GPU): 233 pass;
+  6 visual tests need baselines written on the Mac; 3 axe tests fail on the
+  outline's button labels (`label-content-name-mismatch`), as they did
+  before the district. (The line below is the 5 Nov count.)
 - 237 tests in 18 specs: 231 functional, all passing here (Linux Chromium,
   no GPU, 2 workers), and 6 visual, whose baselines need the Mac.
   `browsercheck`: 41/41. Lints clean.

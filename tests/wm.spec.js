@@ -115,8 +115,10 @@ test.describe('the window manager', () => {
 
   test('Alt+Q closes the focused window and the seat says it is empty', async ({ page, errors }) => {
     await boot(page);
-    await key(page, 'Alt+Digit3');                 // workspace 3 opens the manual
-    await expectTiled(page, ['man']);
+    await key(page, 'Alt+Digit3');                 // workspace 3 opens the manual and the terminal
+    await expectTiled(page, ['man', 'tty']);
+    await key(page, 'Alt+KeyQ');
+    await expect(page.locator('#seat .win:not(.hidden)')).toHaveCount(1);
     await key(page, 'Alt+KeyQ');
     /* the close animation keeps the frame in the DOM for a moment, so wait for
        it to leave rather than sampling once (workspace 1 keeps its dashboard,

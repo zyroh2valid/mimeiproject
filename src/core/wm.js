@@ -46,7 +46,7 @@ export const windowIds = () => [...registry.keys()];
 const DEFAULT_LAYOUT = {
   1: { order: [] },
   2: { order: [] },                          // the study is a fixed layout (ui/study.js), not tiles
-  3: { order: ['man'] },
+  3: { order: ['man', 'tty'], weights: { man: 1.7, tty: 1 } },   // the manual and the terminal; the manual keeps its full header from 1280 up
   4: { order: ['settings'] },
 };
 /* the gap is read off the seat, so a workspace can breathe wider than the rest */
@@ -107,6 +107,18 @@ const FOLD_W = 44;                              // a folded rail: just its label
     state.studyMig = 1;
     save();
   }
+}
+
+/* The district (ui/district.js) puts the terminal beside the manual on workspace 3.
+   A saved layout that still has the manual alone gets it too, once. */
+if (!state.districtMig) {
+  const w = state.layout && state.layout[3];
+  if (w && Array.isArray(w.order) && w.order.join() === 'man' && !(w.hidden || []).length) {
+    w.order.push('tty');
+    w.weights = { ...DEFAULT_LAYOUT[3].weights, ...(w.weights || {}) };
+  }
+  state.districtMig = 1;
+  save();
 }
 
 let ws = state.ws || 1;

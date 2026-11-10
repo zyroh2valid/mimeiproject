@@ -45,6 +45,15 @@ small capitals; white and city blue at Night and Late, slate in Ice; no
 accent colour. The only warm light is the lamp (`#ffb46b`), and it marks
 *you*. (Inside, the look is still called `ossuary`: `data-rice="ossuary"`.)
 
+**The district (workspaces 2 and 3)** is the agreed exception, from
+`moodboard/v11-district/BUILD.md`: the same glass and the same soft city in
+teal, with aqua (`#7fe9e4`; `#0b6f74` in Ice) in the lamp's place, one red
+sign (`#d21f3c`), lesson titles in Instrument Serif, and a rail of tiles down
+the right edge (`src/ui/district.js`, `styles/44-district.css`): the 未 mark as
+a hologram with the checkpoints reached, the man pages on workspace 3, and
+the sign (the next lesson, or the way back to it). The desk and settings keep
+everything below as written.
+
 - **Scenes.** Night (the default) and Late (by itself from 01:30 to 05:00)
   are dark; Ice is light. It is one choice, made in the desk's menu or in
   settings, and every workspace follows it: the desk and the study read
@@ -576,7 +585,8 @@ python3 tools/shots.py                   # each workspace + contact sheet
     the city is up, held or leaping); `nights()` (tonight and the week);
   - `study()` (the study: the scripts, the drawer and its mode, the outline,
     scene, motion, geometry and weather), `drift()` (whether the traffic
-    runs, its frame rate and lights), `lesson()`, `rice.*` (the one-entry
+    runs, its frame rate and lights), `district()` (the rail: whether it is
+    up, its counts, where the sign goes), `lesson()`, `rice.*` (the one-entry
     compatibility surface), `sound`;
   - `still()` (a no-op).
 - `tools/browsercheck.py` drives `tools/probe.html` in the Mac's Chrome
@@ -595,7 +605,8 @@ python3 tools/shots.py                   # each workspace + contact sheet
    stylesheet or an accent colour. One voice (§2): Inter and IBM Plex Mono,
    white and city blue at Night and Late, slate in Ice, warm light only at
    the lamp. The desk is the crane picture (§4), the lessons are the study
-   (§5), and the manual and settings are the cab (§3).
+   (§5), and the manual and settings are the cab (§3). The one exception is
+   the district on workspaces 2 and 3 (§2): aqua, one red sign, a serif title.
 3. No fake data. If the course, the clock or the learner has not produced a
    number, the UI does not show one. The desk's weather word names the
    picture, never a forecast.

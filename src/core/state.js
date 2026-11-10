@@ -110,6 +110,7 @@ const defaults = () => ({
   place: {},                // lesson id -> { s: step, m: furthest step, y: scrollTop, p: { probe id: option picked } }
   gen: 0,                   // bumped when progress is cleared or imported, so another tab draws its open lesson again
   studyMig: 0,              // wm.js: the old course / session / goals tiles were dropped from workspace 2 (once)
+  districtMig: 0,           // wm.js: the terminal joined the manual on workspace 3 (once)
   scene: 'night',           // the desk: 'night' (it turns into the 3 a.m. city by itself) or 'ice'
   goalMins: 60,             // tonight's goal, in minutes of study
   nights: {},               // night (the evening's date; a night ends at 5 a.m.) -> seconds studied

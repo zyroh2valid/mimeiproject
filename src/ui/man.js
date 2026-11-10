@@ -19,6 +19,9 @@ let sheet = null;
 
 const sheets = () => courseList().filter(l => l.kind === 'tool');
 export const currentSheet = () => sheet;
+const sheetWatchers = new Set();
+/** Told whenever the open sheet may have changed (the district's page list follows it). */
+export const onSheet = fn => { sheetWatchers.add(fn); return () => sheetWatchers.delete(fn); };
 
 const sectionOf = l => {
   const g = GROUPS.find(x => x.id === l.g);
@@ -60,6 +63,7 @@ export function nextSheet(dir) {
 
 /* ── painting ─────────────────────────────────────────────────────────────── */
 function render() {
+  for (const fn of sheetWatchers) fn();
   if (!docEl) return;
   const l = sheet ? lessonById(sheet) : null;
   const list = sheets();

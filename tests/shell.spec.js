@@ -191,7 +191,8 @@ test.describe('the shell', () => {
     const tty = page.locator('#bar-task .bw[data-win="tty"]');
     const files = page.locator('#bar-task .bw[data-win="files"]');
 
-    await expect(tty).not.toHaveClass(/open/);
+    await expect(tty).toHaveClass(/open/);            // the terminal sits beside the manual from the start (the district)
+    await expect(tty).not.toHaveClass(/focus/);
     await expect(files).not.toHaveClass(/open/);
 
     await tty.click();
