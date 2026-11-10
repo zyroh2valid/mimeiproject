@@ -1,0 +1,146 @@
+html[data-scene=night][data-fx=3] body.os.parallax[data-ws=3]
+  a.skip  [8,-65 131x37] "Skip to the lesson"
+  div#wall  [0,0 1440x900]
+    div#wall-lqip.wall-lqip  [-29,-18 1498x936] ""
+    img#wall-img.on  [-29,-18 1498x936] ""
+    canvas.wall-drift  [-29,-18 1498x936] ""
+    div.wall-veil  [0,0 1440x900] ""
+    div.wall-noise  [0,0 1440x900] ""
+  div.fx-layers  [0,0 1440x900]
+    canvas#rain  [not shown] ""
+    div#scan  [0,0 1440x900] ""
+    div#grain  [0,0 1440x900] ""
+    div#glare  [0,0 1440x900] ""
+    div#wipe  [0,0 1440x900] ""
+  div#boot  [0,0 1440x900]
+    div.boot-in  [not shown]
+  header#bar  [0,0 1440x32]
+    div.bar-l  [16,0 418x32]
+      button#brand.mod.brand  [16,0 79x32]
+      nav#workspaces  [109,0 187x32]
+        button.ws x4  [109,0 31x32]
+    div.bar-c  [448,4 547x24]
+      nav#bar-task.bar-task.has-lamp  [448,4 547x24]
+        button.bw.focus.open  [583,4 87x24]
+        button.bw.open  [674,4 104x24]
+        button.bw  [782,4 79x24]
+        i.bt-lamp  [147,10 5x5] ""
+    div.bar-r  [1165,3 263x26]
+      div.bar-mods  [1165,10 201x12]
+        span#bar-cps.bar-mod.cps  [1165,11 125x11]
+          span.v  [1165,11 35x11] "4/210"
+          span.u  [1203,11 87x11] "checkpoints"
+        span#bar-net.bar-mod.net  [1304,14 8x5]
+          i  [1306,14 5x5] ""
+          span.sr-only  [1308,16 1x1] "online"
+        time#bar-clock.bar-clock  [1326,10 40x12] "18:40"
+      button#mod-launch.mod.launch  [1371,3 26x26]
+      button#mod-apps.mod.apps  [1402,3 26x26]
+  div#shell  [0,32 1440x868]
+    main#seat  [0,32 1440x868]
+      div#desk.cr.dark.cr-idle  [not shown]
+      div#study.study  [not shown]
+      section#win-man.win.focus  [14,46 880x840]
+        header.win-bar  [15,47 878x32]
+          span.dots  [27,58 58x10]
+            button.dot.d-close  [27,58 10x10]
+            button.dot.d-hide  [43,58 10x10]
+            button.dot.d-float  [59,58 10x10]
+            button.dot.d-max  [75,58 10x10]
+          h2#win-man-t.win-t  [95,56 784x13]
+        span.rz.n  [not shown] ""
+        span.rz.s  [not shown] ""
+        span.rz.w  [not shown] ""
+        span.rz.e  [not shown] ""
+        span.rz.nw  [not shown] ""
+        span.rz.ne  [not shown] ""
+        span.rz.sw  [not shown] ""
+        span.rz.se  [not shown] ""
+        div.win-body  [15,79 878x780]
+          div.man  [15,79 878x780]
+            div.man-head  [15,79 878x35]
+              span.l  [39,91 146x11] "LUAU-VARIABLES(2)"
+              span.m  [197,91 626x11] "MIMEI manual · variables"
+              span.r  [835,91 34x11] "1/11"
+            div.man-body  [15,114 878x745]
+              div.man-doc  [97,142 704x3444]
+                h1  [137,188 624x49] "Variables cheatsheet"
+                p  [137,255 612x58] "Everything from the variables unit on on"
+                h2  [137,361 624x11] "Making and changing"
+                figure.code  [137,390 624x273]
+                  figcaption.code-head  [138,391 622x31]
+                  pre  [138,422 622x240]
+                h2  [137,711 624x11] "The four basic types"
+                div.tbl  [137,744 624x234]
+                  table  [138,749 622x206]
+                h2  [137,1027 624x11] "Maths"
+                div.tbl  [137,1060 624x221]
+                  table  [138,1065 622x193]
+                h2  [137,1329 624x11] "Text"
+                figure.code  [137,1358 624x225]
+                  figcaption.code-head  [138,1359 622x31]
+                  pre  [138,1390 622x192]
+                h2  [137,1631 624x11] "Roblox things"
+                figure.code  [137,1660 624x441]
+                  figcaption.code-head  [138,1661 622x31]
+                  pre  [138,1692 622x408]
+                h2  [137,2149 624x11] "Types, if you want them"
+                figure.code  [137,2178 624x153]
+                  figcaption.code-head  [138,2179 622x31]
+                  pre  [138,2211 622x120]
+                h2  [137,2380 624x11] "Naming"
+                div.tbl  [137,2413 624x191]
+                  table  [138,2418 622x163]
+                h2  [137,2652 624x11] "Messages you will see"
+                div.tbl  [137,2685 624x428]
+                  table  [138,2690 622x400]
+                h2  [137,3161 624x11] "The six rules"
+                ol  [137,3190 592x223]
+                p.hint  [137,3453 518x45]
+        footer.win-foot  [15,859 878x26]
+          button#man-prev.btn.ghost  [27,863 24x20] "◀"
+          button#man-next.btn.ghost  [61,863 24x20] "▶"
+          span.seg  [95,867 63x11] "man 1/11"
+          span.fill  [not shown] ""
+          span#man-pos.seg  [785,867 24x11] "top"
+          span.seg  [818,865 63x15]
+            kbd  [818,865 18x15] "q"
+      section#win-tty.win  [908,46 518x840]
+        header.win-bar  [909,47 516x32]
+          span.dots  [921,58 58x10]
+            button.dot.d-close  [921,58 10x10]
+            button.dot.d-hide  [937,58 10x10]
+            button.dot.d-float  [953,58 10x10]
+            button.dot.d-max  [969,58 10x10]
+          h2#win-tty-t.win-t  [989,56 422x13]
+        span.rz.n  [not shown] ""
+        span.rz.s  [not shown] ""
+        span.rz.w  [not shown] ""
+        span.rz.e  [not shown] ""
+        span.rz.nw  [not shown] ""
+        span.rz.ne  [not shown] ""
+        span.rz.sw  [not shown] ""
+        span.rz.se  [not shown] ""
+        div.win-body  [909,79 516x806]
+          div.tty  [909,79 516x806]
+            div#tty-screen.tty-screen  [909,79 516x755]
+              div.tty-intro  [929,97 476x111]
+                img.tty-mark  [929,101 54x64] ""
+                div.tty-intro-copy  [1007,99 251x107]
+                  p.tty-who  [1007,99 251x20]
+                  p.tty-sub  [1007,122 251x19]
+                  p.tty-progress  [1007,141 251x19]
+                  p.tty-next-line  [1007,169 251x17]
+                  p.tty-hint-line  [1007,187 251x19]
+            form#tty-form.tty-prompt  [909,834 516x51]
+              label.tty-prompt-label  [929,850 96x18]
+              input#tty-input  [1032,845 373x28] ""
+        footer.win-foot  [not shown] ""
+    aside#district  [not shown]
+  div#lessons  [not shown]
+  div#peek-back  [not shown]
+  div#scrim  [not shown] ""
+  div#launcher  [not shown]
+  div#live.sr-only  [-1,899 1x1] "Workspace 3, manual"
+  div#boot-error-host  [not shown] ""
+  div#leap  [0,0 1440x900] ""
