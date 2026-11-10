@@ -1,0 +1,85 @@
+html[data-scene=night][data-fx=3] body.os.parallax[data-ws=2]
+  a.skip  [8,-65 131x37] "Skip to the lesson"
+  div#wall  [0,0 1440x900]
+    div#wall-lqip.wall-lqip  [-29,-18 1498x936] ""
+    img#wall-img.on  [-29,-18 1498x936] ""
+    canvas.wall-drift  [-29,-18 1498x936] ""
+    div.wall-veil  [0,0 1440x900] ""
+    div.wall-noise  [0,0 1440x900] ""
+  div.fx-layers  [not shown]
+  div#boot  [0,0 1440x900]
+    div.boot-in  [not shown]
+  header#bar  [0,0 1440x32]
+    div.bar-l  [16,0 418x32]
+      button#brand.mod.brand  [16,0 79x32]
+      nav#workspaces  [109,0 195x32]
+        button.ws x4  [109,0 31x32]
+    div.bar-c  [448,4 547x24]
+      nav#bar-task.bar-task.lent.fit-1  [448,4 547x24]
+        button.bw.bs x5  [584,4 52x24]
+        i.bt-lamp  [448,4 5x5] ""
+    div.bar-r  [1165,3 263x26]
+      div.bar-mods  [1165,10 201x12]
+        span#bar-cps.bar-mod.cps  [1165,11 125x11]
+          span.v  [1165,11 35x11] "4/210"
+          span.u  [1203,11 87x11] "checkpoints"
+        span#bar-net.bar-mod.net  [1304,14 8x5]
+          i  [1306,14 5x5] ""
+          span.sr-only  [1308,16 1x1] "online"
+        time#bar-clock.bar-clock  [1326,10 40x12] "18:40"
+      button#mod-launch.mod.launch  [1371,3 26x26]
+      button#mod-apps.mod.apps  [1402,3 26x26]
+  div#shell  [0,32 1440x868]
+    main#seat  [0,32 1440x868]
+      div#desk.cr.dark.cr-idle  [not shown]
+      div#study.study  [0,32 1440x868]
+        div.rd-world  [0,32 1440x868]
+          canvas.cl-wx  [0,32 1440x868] ""
+          canvas.cl-frost  [0,32 1440x868] ""
+        div.rd-stage  [0,32 1440x868]
+          div.rd-read.glass  [223,46 995x840]
+            header.rd-head  [224,47 993x46]
+              div.rd-where  [244,61 662x16]
+                b.rd-n  [244,65 24x11] "2.1"
+                span.rd-t  [280,61 114x16] "Your first variable"
+              span.rd-cp  [922,64 142x11] "checkpoint 2 of 3"
+              button.rd-sbtn  [1080,56 128x28]
+            div.rd-body  [224,93 993x792]
+              nav.rd-outline  [224,93 236x792]
+                div.ro-list  [224,93 235x665]
+                  i.ro-lamp.on  [224,105 225x39] ""
+                  button.ro-title  [224,105 225x39]
+                  ol.ro-steps  [224,150 225x356]
+                div.ro-foot  [224,758 235x127]
+                  div.ro-tonight  [242,771 203x20]
+                  div.ro-nav  [242,803 203x28]
+                  button.ro-course  [242,843 203x28]
+              div#st-scroll.st-scroll.quiet  [460,93 757x792]
+                div.doc  [460,93 757x6249]
+                  header.quest-head  [518,137 642x115]
+                  section.step.step-intro.here.cleared  [518,292 642x90]
+                  section.step x5  [518,427 642x1144]
+                  blockquote.done-when  [518,5404 642x105]
+                  section.st-end  [518,5563 642x305]
+                  nav.stepnav  [518,5912 642x70]
+          aside#rd-bench.rd-bench.st-bench.glass  [1055,46 403x840]
+            header.wb-head  [1076,65 361x49]
+              span.wb-step  [1076,69 103x13] "INTRO · READ"
+              span.wb-src  [not shown] ""
+              button.wb-x  [1395,65 42x21]
+              span.wb-title  [1076,92 361x22] "Your first variable"
+            div.wb-tabs  [not shown] ""
+            div.wb-code  [not shown] ""
+            div.wb-out  [not shown] ""
+            button.wb-sum  [not shown]
+            div#wb-task.wb-task  [not shown] ""
+            div.wb-empty  [1076,126 361x739] "No code yet. It shows up here as you rea"
+        div.st-course  [not shown]
+    aside#district  [not shown]
+  div#lessons  [not shown]
+  div#peek-back  [not shown]
+  div#scrim  [not shown] ""
+  div#launcher  [not shown]
+  div#live.sr-only  [-1,899 1x1] "2.1 Your first variable opened."
+  div#boot-error-host  [not shown] ""
+  div#leap  [0,0 1440x900] ""
