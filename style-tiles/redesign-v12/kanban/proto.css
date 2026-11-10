@@ -1,0 +1,313 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   kanban (看板, "signboard"): the sign district. A v12 style frame for workspaces 2 and 3.
+   Night, street level, between towers. The interface is the signage of that street and every light
+   comes from a sign: one white billboard (the lesson's own title block), cyan window dots, a scanline
+   hologram of the 未 mark on a roof, one iridescent LED column (the way to the next lesson), and
+   their reflections on wet ground. The reading stays on one sheet of clean dark glass.
+   proto.js paints the street (#kb-street, inside #wall) and builds the signs.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --kb-night: #020a0d; --kb-night-2: #06171c;
+  --kb-glass: rgba(4, 14, 18, .74);
+  --kb-white: #f4fbff; --kb-cyan: #7fe9e4; --kb-cyan-rgb: 127, 233, 228; --kb-ice: #a6d4ff; --kb-ink: #04090b;
+  --kb-red: #ff3b30;
+  --kb-serif: 'Cinzel', 'Instrument Serif', Georgia, serif;
+  --kb-wide: 'Unbounded', 'Inter', sans-serif;
+  --kb-jp: 'Dela Gothic One', 'Noto Sans JP', 'Inter', sans-serif;
+  --kb-mincho: 'Shippori Mincho', 'Noto Sans JP', 'Instrument Serif', serif;
+  --kb-jp-s: 'Noto Sans JP', 'Inter', sans-serif;
+  /* a lit sign face: fine scanlines over a white that is hottest in the middle */
+  --kb-lit:
+    repeating-linear-gradient(0deg, rgba(4, 22, 28, .11) 0 1px, rgba(4, 22, 28, 0) 1px 3px),
+    radial-gradient(130% 150% at 50% 42%, #ffffff 0%, #f4fbff 46%, #d4ecf1 100%);
+
+  /* the site's own tokens, turned to the street: the lamp is sign light, the glass is teal-black */
+  --lamp: #7fe9e4; --lamp-rgb: 127, 233, 228;
+  --lamp-glow: 0 0 6px rgba(127, 233, 228, .9), 0 0 16px rgba(127, 233, 228, .4);
+  --ink: #020a0d; --bg: #020a0d;
+  --r-lg: 13px;
+  --pane: rgba(4, 14, 18, .74); --pane-glass: rgba(4, 14, 18, .74);
+  --line: rgba(190, 240, 242, .15); --line-2: rgba(190, 240, 242, .08); --line-hi: rgba(190, 240, 242, .34);
+  --well: rgba(1, 6, 8, .58);
+  --fg: #f2f8fa; --fg-2: #cfdde1; --fg-3: #9db0b6; --fg-4: #7f9299;
+  --accent-2: #a6d4ff;
+  --shadow: 0 34px 80px -34px rgba(0, 0, 0, .95);
+}
+html, body { background: #020a0d; }
+
+/* ── the wall: the old soft city is put away; the street is painted in its place ── */
+#wall { background: #020a0d; }
+#wall > :not(#kb-street) { display: none !important; }
+.fx-layers { display: none !important; }
+#study .rd-world { display: none !important; }
+#study:not(.bench-out) .rd-bench { display: none !important; }
+#kb-street { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#kb-street > canvas, #kb-street > svg { position: absolute; left: 0; top: 0; display: block; }
+#kb-street .kb-city { z-index: 0; }
+#kb-street .kb-rings.back { z-index: 1; }
+#kb-street .kb-holo { z-index: 2; }
+#kb-street .kb-rings.front { z-index: 3; }
+#kb-street .kb-col { z-index: 4; }
+#kb-street .kb-sign, #kb-street .kb-plate, #kb-street .kb-index { z-index: 5; }
+
+/* the rings round the hologram: hairlines of light with one tick for each checkpoint */
+.kb-rings { overflow: visible; filter: drop-shadow(0 0 3px rgba(127, 233, 228, .75)); }
+.kb-rings .rl { fill: none; stroke: rgba(190, 240, 246, .62); stroke-width: 1; }
+.kb-rings.back .rl { stroke: rgba(166, 212, 255, .3); }
+.kb-rings .tk { fill: none; stroke: rgba(166, 226, 240, .5); stroke-width: 1; }
+.kb-rings.back .tk { stroke: rgba(166, 212, 255, .26); }
+.kb-rings .tk.on { stroke: #f4fbff; stroke-width: 1.5; }
+.kb-rings .lamp { fill: #f4fbff; }
+.kb-rings text {
+  font: 500 9px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .24em; fill: #dff7fa;
+  dominant-baseline: central;
+}
+.kb-rings text .n { fill: #ffffff; font-weight: 600; }
+
+/* ── signs on the tower faces ─────────────────────────────────────────────── */
+.kb-sign { position: absolute; margin: 0; white-space: nowrap; line-height: 1; color: var(--c, #f4fbff); font-family: var(--kb-jp); }
+.kb-sign.v { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .1em; }
+.kb-sign.mincho { font-family: var(--kb-mincho); font-weight: 800; }
+.kb-sign.small { font-family: var(--kb-jp-s); font-weight: 500; }
+/* neon: only the letters are lit */
+.kb-sign.neon {
+  text-shadow: 0 0 2px #fff, 0 0 7px var(--c, #f4fbff), 0 0 18px var(--g, rgba(127, 233, 228, .75)), 0 0 42px var(--g, rgba(127, 233, 228, .5));
+}
+/* a light box: a white face with black letters */
+.kb-sign.box {
+  padding: 7px 4px; border-radius: 2px; color: #04090b; background: var(--kb-lit);
+  box-shadow: 0 0 0 1px rgba(2, 10, 13, .9), 0 0 12px rgba(244, 251, 255, .5), 0 0 34px rgba(127, 233, 228, .35);
+}
+/* a framed sign: lit letters on a dark plate with a hairline */
+.kb-sign.frame {
+  padding: 7px 4px; border: 1px solid var(--c, #7fe9e4); border-radius: 2px; background: rgba(1, 7, 9, .72);
+  box-shadow: 0 0 10px -2px var(--g, rgba(127, 233, 228, .6)), inset 0 0 8px -3px var(--g, rgba(127, 233, 228, .6));
+  text-shadow: 0 0 6px var(--g, rgba(127, 233, 228, .8));
+}
+.kb-sign.far { opacity: .78; filter: blur(.3px); }
+
+/* the plate at the foot of the LED column: the way to the next lesson */
+.kb-plate {
+  position: absolute; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 10px;
+  padding: 8px 12px 8px 9px; border: 1px solid rgba(190, 240, 242, .3); border-radius: 4px;
+  background: rgba(2, 9, 12, .82);
+  box-shadow: inset 0 1px 0 rgba(220, 250, 252, .14), 0 10px 26px -12px rgba(0, 0, 0, .9);
+  font: 500 10px/1.2 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: #9db0b6;
+}
+.kb-plate .jp {
+  grid-row: 1 / span 2; display: grid; place-items: center; width: 26px; height: 26px; box-sizing: border-box;
+  border: 1px solid rgba(190, 240, 242, .5); border-radius: 50%;
+  font: 400 13px/1 var(--kb-jp); letter-spacing: 0; color: #f4fbff; text-shadow: 0 0 8px rgba(127, 233, 228, .8);
+}
+.kb-plate .k { color: #7fe9e4; }
+.kb-plate .k i { font-style: normal; color: #7f9299; }
+.kb-plate b { display: block; margin-top: 4px; font: 600 11.5px/1.2 'Inter', sans-serif; letter-spacing: .1em; color: #f2f8fa; white-space: nowrap; }
+
+/* ── the bar: a strip of the same dark glass; the workspaces are tiny plates ── */
+#bar {
+  border-bottom: 1px solid rgba(190, 240, 242, .13);
+  background: linear-gradient(180deg, rgba(1, 7, 9, .92), rgba(3, 12, 15, .78));
+  color: var(--fg-3);
+}
+#bar .brand .ob-mark { filter: drop-shadow(0 0 5px rgba(127, 233, 228, .75)); }
+#bar .brand-name { color: #f4fbff; text-shadow: 0 0 12px rgba(127, 233, 228, .45); }
+#workspaces { gap: 5px; }
+#bar .ws {
+  height: 18px; min-width: 0; padding: 0 6px; gap: 7px; border: 1px solid rgba(190, 240, 242, .2); border-radius: 3px;
+  background: rgba(127, 233, 228, .035); color: var(--fg-3);
+}
+#bar .ws .num { color: #9fb6bc; letter-spacing: .12em; }
+#bar .ws[aria-current="page"] {
+  border-color: #fff; background: var(--kb-lit); color: #04090b;
+  box-shadow: 0 0 9px rgba(244, 251, 255, .5), 0 0 24px rgba(127, 233, 228, .38);
+}
+#bar .ws[aria-current="page"] .num, #bar .ws[aria-current="page"] .ws-name { color: #04090b; font-weight: 600; }
+#bar .ws[aria-current="page"]::after { content: none; }
+.bar-task .bw { height: 20px; padding: 0 9px; border-radius: 3px; color: var(--fg-4); }
+.bar-task .bw.open { color: var(--fg-3); }
+.bar-task .bw.focus { color: #f2f8fa; border-color: rgba(127, 233, 228, .45); background: rgba(127, 233, 228, .07); box-shadow: 0 0 12px -4px rgba(127, 233, 228, .6); }
+.bar-task .bs { border-color: rgba(190, 240, 242, .12); }
+.bar-task .bs .bt-num { color: #9fb6bc; }
+.bar-task .bs .bt-dot { display: none; }
+.bar-mod .v { color: #f4fbff; }
+.bar-mod.net i { background: #7fe9e4; box-shadow: 0 0 6px rgba(127, 233, 228, .9); }
+.bar-clock { color: #f4fbff; text-shadow: 0 0 10px rgba(127, 233, 228, .4); }
+
+/* ══ WORKSPACE 2: the lesson ══════════════════════════════════════════════ */
+#study.study {
+  --pw: min(972px, calc(100vw - 468px)) !important; --px: 14px !important;
+  --fg: #f2f8fa;
+  --text: rgba(228, 240, 244, .9);
+  --dim: rgba(214, 232, 238, .68);
+  --faint: rgba(204, 226, 232, .5);
+  --line: rgba(190, 240, 242, .15); --line-2: rgba(190, 240, 242, .08); --line-hi: rgba(190, 240, 242, .34);
+  --well: rgba(1, 6, 8, .58);
+  --kw: #ffffff; --str: #a6d4ff; --num: #9aeee8; --com: rgba(176, 208, 216, .6); --fn: #e4f4f7;
+}
+/* the pane: one sheet of clean dark glass, moved left so the street is open on the right */
+#study .rd-read.glass {
+  border: 1px solid rgba(206, 246, 248, .3); border-radius: 13px;
+  background-color: rgba(4, 14, 18, .74);
+  background-image: linear-gradient(180deg, rgba(190, 240, 244, .05), rgba(190, 240, 244, 0) 26%);
+  background-size: 100% 100%;
+  box-shadow: inset 0 1px 0 rgba(226, 252, 253, .26), 0 0 0 1px rgba(0, 0, 0, .55), 0 34px 80px -34px rgba(0, 0, 0, .95), 0 0 70px -24px rgba(127, 233, 228, .22);
+  -webkit-backdrop-filter: blur(15px) saturate(1.1); backdrop-filter: blur(15px) saturate(1.1);
+}
+#study .rd-head { border-bottom-color: rgba(190, 240, 242, .1); }
+#study .rd-n { color: #7fe9e4; }
+#study .rd-sbtn { border-radius: 4px; border-color: rgba(190, 240, 242, .22); }
+#study .rd-sbtn kbd { border-radius: 3px; }
+
+/* the billboard's light on the glass round it (proto.js says where the billboard is) */
+#study .rd-body::before {
+  content: ''; position: absolute; z-index: 0; pointer-events: none;
+  left: calc(var(--kb-bx, 600px) - 520px); top: calc(var(--kb-by, 120px) - 250px); width: 1040px; height: 500px;
+  background: radial-gradient(closest-side, rgba(226, 250, 252, .13), rgba(160, 236, 236, .055) 46%, rgba(127, 233, 228, 0) 100%);
+}
+
+/* ── the outline: a run of small sign plates; the one you are on is lit ──── */
+#study .rd-outline { border-right-color: rgba(190, 240, 242, .09); }
+#study .ro-list { padding: 14px 14px 18px 14px; }
+#study .ro-lamp { display: none !important; }
+#study .ro-title, #study .ro-step {
+  margin: 0; border: 1px solid rgba(127, 233, 228, .2); border-radius: 4px;
+  background: linear-gradient(180deg, rgba(127, 233, 228, .055), rgba(127, 233, 228, .02));
+  box-shadow: inset 0 1px 0 rgba(220, 250, 252, .06);
+  color: var(--dim);
+}
+#study .ro-title { grid-template-columns: 38px minmax(0, 1fr); padding: 10px 10px 10px 11px; }
+#study .ro-step { grid-template-columns: 30px minmax(0, 1fr) 14px; padding: 7px 9px 7px 11px; }
+#study .ro-title .n, #study .ro-step .n { color: #7fe9e4; opacity: .85; }
+#study .ro-title .t { color: var(--fg); }
+#study .ro-steps { margin: 9px 0 0; padding: 0; border-top: 0; }
+#study .ro-s { margin: 0 0 7px; }
+#study .ro-title[aria-current], #study .ro-step[aria-current] {
+  border-color: #fff; background: var(--kb-lit); color: #04090b;
+  box-shadow: 0 0 0 1px rgba(2, 10, 13, .6), 0 0 14px rgba(244, 251, 255, .42), 0 0 38px rgba(127, 233, 228, .3);
+}
+#study .ro-title[aria-current] .n, #study .ro-step[aria-current] .n { color: #04090b; opacity: .8; font-weight: 600; }
+#study .ro-title[aria-current] .t, #study .ro-step[aria-current] .t { color: #04090b; font-weight: 600; }
+#study .ro-step .ok { color: #7fe9e4; }
+/* checkpoints: small lamps hung under their step, lit when done */
+#study .ro-cps { position: relative; margin: 0 0 2px; padding: 3px 0 0; }
+#study .ro-cps::before { content: ''; position: absolute; left: 18px; top: 0; bottom: 9px; width: 1px; background: rgba(127, 233, 228, .2); }
+#study .ro-cp { grid-template-columns: 15px 20px minmax(0, 1fr); padding: 4px 8px 4px 0; color: var(--faint); }
+#study .ro-cp .m { width: 7px; height: 7px; border: 1px solid rgba(160, 232, 232, .5); background: rgba(2, 10, 13, .9); }
+#study .ro-cp.done { color: var(--dim); }
+#study .ro-cp.done .m {
+  border-color: #fff; background: #f4fbff;
+  box-shadow: 0 0 5px #fff, 0 0 10px rgba(127, 233, 228, .95), 0 0 22px rgba(127, 233, 228, .6);
+}
+#study .ro-foot { border-top-color: rgba(190, 240, 242, .09); padding: 12px 14px 14px 14px; }
+#study .ro-tonight .k { color: #7fe9e4; opacity: .8; }
+#study .ro-tonight .bar { background: rgba(190, 240, 242, .12); }
+#study .ro-tonight .bar i { background: #7fe9e4; box-shadow: 0 0 8px rgba(127, 233, 228, .8); }
+#study .ro-nav button, #study .ro-course { border-radius: 4px; border-color: rgba(127, 233, 228, .2); background: rgba(127, 233, 228, .03); }
+#study .ro-course kbd { border-radius: 3px; }
+
+/* ── the billboard: the lesson's own title block, as the white lit board ─── */
+#study .doc { padding-top: 30px; }
+#study .quest-head {
+  position: relative; box-sizing: border-box; min-height: 152px; margin: 0 -34px calc(42px * var(--u)); padding: 34px 30px 16px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  border-radius: 2px; color: #04090b;
+  background: var(--kb-lit);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .95), 0 0 0 5px rgba(2, 9, 12, .92), 0 0 0 6px rgba(190, 240, 244, .28),
+    0 0 30px 2px rgba(244, 251, 255, .3), 0 0 90px 6px rgba(127, 233, 228, .2);
+}
+#study .doc .quest-head .kicker { display: none; }
+#study .doc .quest-head h1 {
+  position: relative; max-width: none; margin: 0 -.16em 0 0; padding: 0; white-space: nowrap;
+  font: 700 var(--kb-h1, 38px)/1 var(--kb-serif); letter-spacing: .16em; text-transform: uppercase; color: #04090b;
+}
+/* the echo: the title mirrored under itself, fading out */
+#study .doc .quest-head h1::after {
+  content: attr(data-echo); position: absolute; left: 0; right: 0; top: 100%; display: block; margin-top: -.37em;
+  transform: scaleY(-1); color: #04090b; opacity: .2;
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .5) 30%, transparent 74%); mask-image: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .5) 30%, transparent 74%);
+  pointer-events: none;
+}
+#study .doc .quest-head .qh-meta {
+  margin: auto 0 0; padding-top: 14px; max-width: none;
+  display: flex; align-items: center; justify-content: center; gap: 0 12px; flex-wrap: wrap;
+  font: 600 10.5px/1.3 var(--c-mono); letter-spacing: .24em; text-transform: uppercase; color: rgba(4, 9, 11, .86);
+}
+#study .doc .quest-head .qh-meta i { font-style: normal; opacity: .45; }
+#study .doc .quest-head .qh-meta .jp { font: 500 11.5px/1 var(--kb-jp-s); letter-spacing: .2em; }
+
+/* the page itself stays calm: only the small things take the street's colours */
+#study .st-sh b { color: #7fe9e4; }
+#study .code { border-color: rgba(190, 240, 242, .1); border-radius: 4px; }
+#study .code-head .copy, #study .doc .copy { border-radius: 3px; }
+
+/* ══ WORKSPACE 3: the manual and the terminal, on the same street ═════════ */
+.win {
+  border-color: rgba(206, 246, 248, .22); border-radius: 13px;
+  background-color: rgba(4, 14, 18, .74);
+  background-image: linear-gradient(180deg, rgba(190, 240, 244, .05), rgba(190, 240, 244, 0) 22%);
+  background-size: 100% 100%;
+  box-shadow: inset 0 1px 0 rgba(226, 252, 253, .2), 0 0 0 1px rgba(0, 0, 0, .55), 0 34px 80px -34px rgba(0, 0, 0, .95);
+  -webkit-backdrop-filter: blur(15px) saturate(1.1); backdrop-filter: blur(15px) saturate(1.1);
+}
+.win.focus, .win.float:focus, .win.dragging:focus {
+  border-color: rgba(214, 250, 252, .5);
+  box-shadow: inset 0 1px 0 rgba(226, 252, 253, .3), 0 0 0 1px rgba(0, 0, 0, .55), 0 34px 80px -34px rgba(0, 0, 0, .95), 0 0 46px -14px rgba(127, 233, 228, .42);
+}
+.win-bar { border-bottom-color: rgba(190, 240, 242, .1); }
+.win-bar .dot { border-color: rgba(190, 240, 242, .38); }
+.win-foot { border-top-color: rgba(190, 240, 242, .1); }
+.win-foot .btn { border-radius: 3px; }
+
+body[data-ws='3'] #win-man { left: 14px !important; top: 14px !important; width: 680px !important; height: 840px !important; }
+body[data-ws='3'] #win-tty { left: 986px !important; top: 300px !important; width: 440px !important; height: 554px !important; }
+
+/* the manual: a tall lit screen. Its head strip is a white billboard strip */
+.man-head {
+  position: relative; padding: 13px 24px 12px; border-bottom: 0; color: #04090b;
+  background: var(--kb-lit);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 0 26px rgba(244, 251, 255, .3), 0 10px 60px rgba(127, 233, 228, .2);
+  font-weight: 600; letter-spacing: .2em;
+}
+.man-head .l, .man-head .m, .man-head .r { color: #04090b; }
+.man-head .m, .man-head .r { opacity: .72; }
+.man-doc h1 {
+  font: 700 clamp(28px, 2.5vw, 36px)/1.12 var(--kb-serif); letter-spacing: .13em; text-transform: uppercase; color: #f4fbff;
+  text-shadow: 0 0 22px rgba(127, 233, 228, .35);
+}
+.man-doc h2 { color: #dff7fa; }
+.man-doc h2::after { background: linear-gradient(90deg, rgba(127, 233, 228, .4), rgba(127, 233, 228, .05)); }
+.man-doc .code, .man-doc table { border-color: rgba(190, 240, 242, .1); }
+.man-doc { --str: #a6d4ff; --num: #9aeee8; --com: rgba(176, 208, 216, .6); --fn: #e4f4f7; }
+
+/* the terminal: black glass, cyan light */
+#win-tty.win { background-color: rgba(0, 3, 4, .88); background-image: repeating-linear-gradient(0deg, rgba(127, 233, 228, .035) 0 1px, rgba(127, 233, 228, 0) 1px 3px); background-size: auto; }
+#win-tty .win-t, #win-tty .win-t .nm { color: #7fe9e4; font-family: var(--c-mono); letter-spacing: .06em; }
+#win-tty .tty-screen { color: #8ff0ea; text-shadow: 0 0 9px rgba(127, 233, 228, .6); }
+#win-tty .tty-mark { opacity: 1; filter: brightness(0) invert(84%) sepia(38%) saturate(640%) hue-rotate(118deg) brightness(101%) drop-shadow(0 0 7px rgba(127, 233, 228, .85)); }
+#win-tty .tty-who, #win-tty .tty-who span { color: #eafffd; text-shadow: 0 0 10px rgba(127, 233, 228, .9), 2px 0 0 rgba(166, 212, 255, .35); }
+#win-tty .tty-sub, #win-tty .tty-progress, #win-tty .tty-hint-line, #win-tty .tty-sub .sep, #win-tty .tty-progress .sep, #win-tty .tty-hint-line .sep { color: #58c2bf; }
+#win-tty .tty-next-line { color: #9af3ee; }
+#win-tty .tty-next-line .tn-k { color: #58c2bf; }
+#win-tty .tty-next-line b { color: #f4fbff; }
+#win-tty .tty-prompt { border-top-color: rgba(127, 233, 228, .2); }
+#win-tty .tt-user, #win-tty .tt-path { color: #9af3ee; text-shadow: 0 0 9px rgba(127, 233, 228, .7); }
+#win-tty .tt-colon, #win-tty .tt-dollar { color: #58c2bf; }
+#win-tty .tty-prompt input { color: #eafffd; caret-color: #7fe9e4; text-shadow: 0 0 9px rgba(127, 233, 228, .6); }
+#win-tty .tty-prompt input::placeholder { color: #3f9a98; }
+
+/* the man pages, as a run of sign plates down a tower face */
+.kb-index { position: absolute; display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.kb-index li {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 0 8px; box-sizing: border-box; height: 28px; padding: 0 9px 0 9px;
+  border: 1px solid rgba(127, 233, 228, .24); border-radius: 3px; background: rgba(2, 9, 12, .78);
+  font: 500 11.5px/1 'Inter', sans-serif; letter-spacing: .06em; color: #b9cdd2; white-space: nowrap;
+}
+.kb-index li .n { font: 500 10px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .1em; color: #7fe9e4; }
+.kb-index li .jp { font: 500 10.5px/1 var(--kb-jp-s); letter-spacing: .08em; color: #7f9da3; }
+.kb-index li.on {
+  border-color: #fff; background: var(--kb-lit); color: #04090b; font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(2, 10, 13, .6), 0 0 14px rgba(244, 251, 255, .5), 0 0 40px rgba(127, 233, 228, .4);
+}
+.kb-index li.on .n, .kb-index li.on .jp { color: #04090b; }
