@@ -1,0 +1,3 @@
+/* v12 frames: every direction starts from the plain study and cab, so the District build is put away
+   (base.js turns its stylesheet off; this hides its rail). */
+#district { display: none !important; }

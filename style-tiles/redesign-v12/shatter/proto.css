@@ -1,0 +1,201 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   v12 · SHATTER: glass and moon (2000s abstract-tech digital art)
+   Workspaces 2 and 3. proto.js draws the art on two canvases (.sh-sky behind the glass, .sh-front in
+   front of it) and one SVG (.sh-hud: the thin lines, the micro-text, the edge light on the panes).
+   This file reshapes the panes, the outline, the title block and the bar.
+   Palette: space #02040a / #091428, white-hot #fff, ice #cfe6ff, steel #5d7fa8. No red.
+   Type: Michroma for titles, Inter for reading, IBM Plex Mono for micro-text and code.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --sh-ice: #cfe6ff; --sh-ice-rgb: 207, 230, 255; --sh-steel: #5d7fa8;
+  --sh-wide: 'Michroma', 'Anta', 'Inter', sans-serif;
+  --sh-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  /* the lamp is the white-hot light now: no warm colour anywhere */
+  --lamp: #eef6ff; --lamp-rgb: 207, 230, 255;
+  --lamp-glow: 0 0 5px rgba(238, 246, 255, .95), 0 0 14px rgba(120, 170, 255, .55);
+  --line: rgba(207, 230, 255, .15); --line-2: rgba(207, 230, 255, .09); --line-hi: rgba(207, 230, 255, .34);
+}
+
+/* ── the old city goes; the canvases take the wall ───────────────────────── */
+html, body, #wall { background: #02040a !important; }
+#wall > :not(.sh-sky) { display: none !important; }
+.fx-layers, #study .rd-world, #study .rd-bench { display: none !important; }
+.sh-sky, .sh-front, .sh-hud { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; }
+.sh-sky { z-index: 0; }
+.sh-front { z-index: 62; }
+.sh-hud { z-index: 63; overflow: visible; }
+
+/* ── HUD type (SVG) ──────────────────────────────────────────────────────── */
+.sh-hud text { font: 500 11px/1 var(--sh-mono); letter-spacing: .16em; fill: rgba(214, 234, 255, .9); paint-order: stroke; stroke: rgba(2, 4, 10, .72); stroke-width: 3px; stroke-linejoin: round; }
+.sh-hud text.dim { fill: rgba(190, 215, 245, .62); }
+.sh-hud text.hot { fill: #fff; }
+.sh-hud text.wide { font: 400 11px/1 var(--sh-wide); letter-spacing: .2em; }
+.sh-hud text.k, .sh-k { font-family: 'Shippori Mincho', 'Zen Antique', 'Noto Sans JP', serif; font-weight: 800; letter-spacing: 0; fill: #f4f9ff; stroke: none; }
+.sh-hud .crisp { shape-rendering: crispEdges; }
+
+/* ── the bar: the same thin instrument line ──────────────────────────────── */
+#bar {
+  background: linear-gradient(180deg, rgba(2, 4, 10, .9), rgba(2, 4, 10, .5)) !important;
+  border-bottom: 1px solid rgba(var(--sh-ice-rgb), .16) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+#bar .brand-name { font: 400 10px/1 var(--sh-wide); letter-spacing: .5em; margin-right: -.5em; color: #fff; }
+#bar .ws .num, #bar .ws .ws-name { color: rgba(207, 230, 255, .62); }
+#bar .ws[aria-current="page"] .num, #bar .ws[aria-current="page"] .ws-name { color: #fff; }
+#bar .ws[aria-current="page"]::after { background: #fff; box-shadow: 0 0 8px rgba(207, 230, 255, .95); }
+.bar-task .bw { border-radius: 0; color: rgba(207, 230, 255, .6); }
+.bar-task .bw.focus { border-color: rgba(var(--sh-ice-rgb), .4); background: rgba(var(--sh-ice-rgb), .07); color: #fff; }
+.bar-mod, .bar-mod .u { color: rgba(207, 230, 255, .62); }
+.bar-mod .v { color: #fff; }
+.bar-clock { font: 400 10.5px/1 var(--sh-wide); letter-spacing: .12em; color: #fff; }
+#bar .mod.launch, #bar .mod.apps { border-radius: 0; color: rgba(207, 230, 255, .7); }
+
+/* ═══ WORKSPACE 2 ═════════════════════════════════════════════════════════ */
+/* the pane moves left of centre: the moon keeps the left margin, the burst the right 430px */
+#study.study {
+  --pw: 920px !important; --px: 92px !important; --ow: 220px !important;
+  --text: rgba(232, 239, 248, .9); --dim: rgba(214, 228, 246, .72); --faint: rgba(200, 220, 245, .58);
+  --line: rgba(207, 230, 255, .15); --line-2: rgba(207, 230, 255, .09); --line-hi: rgba(207, 230, 255, .34);
+  --well: rgba(1, 3, 8, .5); --str: #a9cbf2; --num: #d8e8fb; --com: rgba(180, 204, 236, .62);
+  --sh-cut: 14px 0, calc(100% - 34px) 0, 100% 34px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 26px 100%, 0 calc(100% - 26px), 0 14px;
+}
+/* the sheet itself is two layers, each cut to the chamfer: clear dark glass all over, so the moon
+   shows through the head and the outline; and a frosted, darker layer under the lesson only */
+#study .rd-read.glass {
+  border-color: transparent; border-radius: 0; background: none; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+#study .rd-read.glass::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  clip-path: polygon(var(--sh-cut));
+  background:
+    radial-gradient(520px 600px at calc(100% + var(--sh-lx, 222px)) var(--sh-ly, 352px), rgba(207, 230, 255, .2), rgba(150, 190, 240, .06) 46%, rgba(150, 190, 240, 0) 74%),
+    linear-gradient(118deg, rgba(255, 255, 255, .05) 0, rgba(255, 255, 255, 0) 20%),
+    rgba(5, 9, 18, .58);
+}
+#study .rd-head, #study .rd-body { position: relative; z-index: 1; }
+#study .rd-body::before {
+  content: ''; position: absolute; left: var(--ow, 220px); top: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  background: rgba(3, 6, 13, .6);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+
+/* the head */
+#study .rd-head { padding: 0 46px 0 24px; border-bottom-color: rgba(var(--sh-ice-rgb), .13); text-shadow: 0 0 8px rgba(2, 4, 10, .95); }
+#study .rd-n { color: var(--sh-ice); letter-spacing: .14em; }
+#study .rd-t { font: 400 10.5px/1.3 var(--sh-wide); letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+#study .rd-cp { color: rgba(214, 234, 255, .78); }
+#study .rd-sbtn { border-radius: 0; border-color: rgba(var(--sh-ice-rgb), .3); color: rgba(232, 242, 255, .86); background: rgba(2, 4, 10, .35); }
+#study .rd-sbtn kbd { border-radius: 0; }
+
+/* ── the outline is a ruler: a spine with fine ticks, a long tick for each step, a short one for
+      each checkpoint, a white-hot marker on the step you are reading ── */
+#study .rd-outline { border-right-color: rgba(var(--sh-ice-rgb), .13); text-shadow: 0 0 7px rgba(2, 4, 10, .95), 0 0 2px rgba(2, 4, 10, .9); }
+#study .ro-list { padding: 16px 8px 18px 0; }
+#study .ro-list::before {
+  content: ''; position: absolute; left: 24px; top: 16px; bottom: 12px; width: 5px; pointer-events: none;
+  background:
+    linear-gradient(rgba(207, 230, 255, .6), rgba(207, 230, 255, .6)) 0 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(207, 230, 255, .42) 0 1px, rgba(207, 230, 255, 0) 1px 6px) 1px 0 / 4px 100% no-repeat;
+}
+#study .ro-steps { margin: 4px 0 0; padding: 4px 0 0; border-top: 0; }
+#study .ro-title { grid-template-columns: 30px minmax(0, 1fr); padding: 9px 8px 10px 48px; }
+#study .ro-title .n { color: var(--sh-ice); }
+#study .ro-title .t { font: 400 10.5px/1.5 var(--sh-wide); letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+#study .ro-step { grid-template-columns: 26px minmax(0, 1fr) 12px; padding: 7px 8px 7px 48px; color: rgba(236, 243, 252, .9); }
+#study .ro-step .n { color: rgba(207, 230, 255, .78); }
+#study .ro-step::before, #study .ro-title::before, #study .ro-cp::before { content: ''; position: absolute; left: 25px; height: 1px; pointer-events: none; }
+#study .ro-step::before { top: 17px; width: 15px; background: rgba(214, 234, 255, .85); }
+#study .ro-title::before { top: 19px; width: 15px; background: #fff; }
+#study .ro-cp { grid-template-columns: 26px 15px minmax(0, 1fr); padding: 3px 8px 4px 48px; color: rgba(222, 234, 250, .74); }
+#study .ro-cp::before { top: 12px; width: 8px; background: rgba(207, 230, 255, .6); }
+#study .ro-cp.done { color: rgba(236, 243, 252, .92); }
+#study .ro-cp.done .m { background: #fff; border-color: #fff; box-shadow: 0 0 6px rgba(207, 230, 255, .9); }
+#study .ro-step[aria-current] .n, #study .ro-title[aria-current] .n { color: #fff; }
+#study .ro-lamp {
+  left: 24px; right: 6px; border-left: 0; border-radius: 0; box-shadow: none;
+  background: linear-gradient(90deg, rgba(207, 230, 255, .24), rgba(207, 230, 255, .07) 55%, rgba(207, 230, 255, 0));
+}
+#study .ro-lamp::before { content: ''; position: absolute; left: -4px; top: 50%; width: 9px; height: 9px; margin-top: -5px; transform: rotate(45deg); background: #fff; box-shadow: 0 0 8px #fff, 0 0 20px rgba(120, 170, 255, .95); }
+#study .ro-lamp::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #fff; box-shadow: 0 0 9px rgba(207, 230, 255, .95); }
+#study .ro-foot { padding: 12px 10px 14px 32px; border-top-color: rgba(var(--sh-ice-rgb), .13); }
+#study .ro-tonight .k { color: rgba(214, 234, 255, .72); }
+#study .ro-tonight b { color: #fff; }
+#study .ro-tonight .bar { height: 1px; overflow: visible; border-radius: 0; background: rgba(207, 230, 255, .26); }
+#study .ro-tonight .bar i { height: 1px; border-radius: 0; background: #fff; box-shadow: 0 0 7px rgba(207, 230, 255, .95); }
+#study .ro-nav button, #study .ro-course { border-radius: 0; border-color: rgba(var(--sh-ice-rgb), .3); color: rgba(232, 242, 255, .88); background: rgba(2, 4, 10, .35); }
+#study .ro-course kbd { border-radius: 0; }
+
+/* ── the lesson: calm; only the title block wears the wide face and the ticks ── */
+#study .doc { max-width: none; padding: 46px 42px 40vh; }
+#study .quest-head { position: relative; margin: 0 0 42px; padding: 0 0 30px; }
+#study .doc .kicker { margin-bottom: 20px; color: rgba(207, 230, 255, .62); }
+#study .doc .kicker span:first-child { color: #fff; }
+#study .doc h1 {
+  max-width: 470px; font: 400 34px/1.2 var(--sh-wide); letter-spacing: -.01em; color: #fff;
+  text-shadow: 0 0 28px rgba(140, 185, 255, .38);
+}
+#study .doc .qh-meta { color: rgba(207, 230, 255, .74); }
+#study .quest-head::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; pointer-events: none;
+  background:
+    linear-gradient(90deg, #fff, rgba(207, 230, 255, .55) 16%, rgba(207, 230, 255, .16) 62%, rgba(207, 230, 255, .4)) 0 0 / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgba(207, 230, 255, .42) 0 1px, rgba(207, 230, 255, 0) 1px 8px) 0 1px / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, rgba(207, 230, 255, .7) 0 1px, rgba(207, 230, 255, 0) 1px 80px) 0 1px / 100% 6px no-repeat;
+}
+/* the unit, at the end of the title block: its numeral in outline, its name in a ring */
+#study .sh-unit { position: absolute; right: 0; top: -4px; display: flex; align-items: center; gap: 14px; pointer-events: none; }
+#study .sh-unit .num { display: grid; justify-items: end; gap: 7px; }
+#study .sh-unit .num i { font: 500 11px/1 var(--sh-mono); font-style: normal; letter-spacing: .2em; color: rgba(207, 230, 255, .62); }
+#study .sh-unit .num b { font: 400 40px/.9 var(--sh-wide); letter-spacing: .04em; color: transparent; -webkit-text-stroke: 1px rgba(214, 234, 255, .9); }
+#study .sh-unit svg { display: block; overflow: visible; }
+#study .st-sh::after { background: linear-gradient(90deg, rgba(207, 230, 255, .24), rgba(207, 230, 255, .05)); }
+#study .code { border-radius: 0; border-color: rgba(var(--sh-ice-rgb), .13); }
+#study .code-head .copy { border-radius: 0; }
+#study .doc :is(p, li, td, dd, blockquote, .q, .t, .verdict, figcaption) code { border-radius: 0; }
+
+/* ═══ WORKSPACE 3 ═════════════════════════════════════════════════════════ */
+/* two sheets of different sizes; the top right stays open for the burst, the moon and the index */
+body[data-ws='3'] #win-man { left: 14px !important; top: 14px !important; width: 792px !important; height: 840px !important; }
+body[data-ws='3'] #win-tty { left: 872px !important; top: 452px !important; width: 554px !important; height: 402px !important; }
+.win, .win.focus {
+  border-color: transparent !important; border-radius: 0 !important; box-shadow: none !important; background-image: none !important;
+}
+#win-man {
+  clip-path: polygon(14px 0, calc(100% - 34px) 0, 100% 34px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 26px 100%, 0 calc(100% - 26px), 0 14px);
+  background-color: rgba(4, 8, 16, .8) !important;
+  -webkit-backdrop-filter: blur(16px) !important; backdrop-filter: blur(16px) !important;
+}
+#win-tty {
+  clip-path: polygon(30px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 30px), calc(100% - 30px) 100%, 12px 100%, 0 calc(100% - 12px), 0 30px);
+  background-color: rgba(0, 1, 4, .88) !important;
+  -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important;
+}
+.win-bar { border-bottom-color: rgba(var(--sh-ice-rgb), .13) !important; }
+#win-man .win-bar { padding: 0 46px 0 22px; }
+#win-tty .win-bar { padding: 0 24px 0 38px; }
+.win-bar .dots { gap: 7px; opacity: 1; }
+.win-bar .dot { width: 7px; height: 7px; border-radius: 0; border-color: rgba(var(--sh-ice-rgb), .55); transform: rotate(45deg); }
+.win-t, .win.focus .win-t, .win.focus .win-t .nm { font: 400 10.5px/1 var(--sh-wide); letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.win-t .nm { color: rgba(214, 234, 255, .8); }
+.man-head { border-bottom-color: rgba(var(--sh-ice-rgb), .1); }
+.man-head .l { color: #fff; }
+.man-head .m, .man-head .r { color: rgba(207, 230, 255, .66); }
+.man-doc h1 { font: 400 32px/1.2 var(--sh-wide); letter-spacing: -.01em; color: #fff; text-shadow: 0 0 28px rgba(140, 185, 255, .38); }
+.man-doc h2::after { background: linear-gradient(90deg, rgba(207, 230, 255, .26), rgba(207, 230, 255, .05)); }
+.man-doc .code, .man-doc table { border-radius: 0; border-color: rgba(var(--sh-ice-rgb), .13); }
+.man-doc :is(p, li, td, th, blockquote) code { border-radius: 0; }
+#win-man .win-foot { padding: 0 24px 0 34px; border-top-color: rgba(var(--sh-ice-rgb), .13); }
+.win-foot .btn { border-radius: 0; }
+/* the terminal: ice-blue on black */
+.tty-screen { padding: 20px 24px 8px; color: #b9d6f6; }
+.tty-who, .tty-intro .tty-who, .tty-who span:first-child, .tty-who .at { color: #fff; }
+.tty-sub, .tty-progress, .tty-hint-line, .tty-sub .sep, .tty-progress .sep, .tty-hint-line .sep { color: #7fa3cf; }
+.tty-next-line { color: var(--sh-ice); }
+.tty-next-line .tn-k { color: #7fa3cf; }
+.tty-next-line b { color: #fff; }
+.tty-prompt { border-top-color: rgba(var(--sh-ice-rgb), .13) !important; }
+.tty-prompt-label { color: var(--sh-ice) !important; }
+#tty-input { color: #fff !important; caret-color: #fff !important; }
+#tty-input::placeholder { color: #6f93bf !important; }
