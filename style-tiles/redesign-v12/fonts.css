@@ -1,0 +1,14 @@
+/* Prototype fonts for the v12 frames (SIL OFL 1.1, fetched by fetch-fonts.mjs). */
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400 900; font-display: block; src: url('/style-tiles/redesign-v12/fonts/cinzel.woff2') format('woff2'); }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 200 900; font-display: block; src: url('/style-tiles/redesign-v12/fonts/unbounded.woff2') format('woff2'); }
+@font-face { font-family: 'Anta'; font-style: normal; font-weight: 400; font-display: block; src: url('/style-tiles/redesign-v12/fonts/anta.woff2') format('woff2'); }
+@font-face { font-family: 'Michroma'; font-style: normal; font-weight: 400; font-display: block; src: url('/style-tiles/redesign-v12/fonts/michroma.woff2') format('woff2'); }
+@font-face { font-family: 'Doto'; font-style: normal; font-weight: 100 900; font-display: block; src: url('/style-tiles/redesign-v12/fonts/doto.woff2') format('woff2'); }
+@font-face { font-family: 'Herr Von Muellerhoff'; font-style: normal; font-weight: 400; font-display: block; src: url('/style-tiles/redesign-v12/fonts/herr-von-muellerhoff.woff2') format('woff2'); }
+@font-face { font-family: 'La Belle Aurore'; font-style: normal; font-weight: 400; font-display: block; src: url('/style-tiles/redesign-v12/fonts/la-belle-aurore.woff2') format('woff2'); }
+@font-face { font-family: 'Pirata One'; font-style: normal; font-weight: 400; font-display: block; src: url('/style-tiles/redesign-v12/fonts/pirata-one.woff2') format('woff2'); }
+@font-face { font-family: 'Dela Gothic One'; font-style: normal; font-weight: 400; font-display: block; src: url('/style-tiles/redesign-v12/fonts/dela-gothic-one-jp.woff2') format('woff2'); unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF; }
+@font-face { font-family: 'Shippori Mincho'; font-style: normal; font-weight: 800; font-display: block; src: url('/style-tiles/redesign-v12/fonts/shippori-mincho-800-jp.woff2') format('woff2'); unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF; }
+@font-face { font-family: 'Zen Antique'; font-style: normal; font-weight: 400; font-display: block; src: url('/style-tiles/redesign-v12/fonts/zen-antique-jp.woff2') format('woff2'); unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF; }
+@font-face { font-family: 'DotGothic16'; font-style: normal; font-weight: 400; font-display: block; src: url('/style-tiles/redesign-v12/fonts/dotgothic16-jp.woff2') format('woff2'); unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF; }
+@font-face { font-family: 'Noto Sans JP'; font-style: normal; font-weight: 500; font-display: block; src: url('/style-tiles/redesign-v12/fonts/noto-sans-jp-500.woff2') format('woff2'); unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF; }
