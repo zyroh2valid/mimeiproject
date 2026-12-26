@@ -1,0 +1,35 @@
+/* The clock lends its corner to an explicit keyboard selection. */
+#desk .lamp-readout {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: max-content;
+  max-width: min(360px, 100vw - 72px);
+  text-shadow: 0 1px 3px #05070c, 0 2px 9px #05070c;
+  opacity: 0;
+}
+#desk .lamp-readout .city-t {
+  font: 450 clamp(14px, 1.55vh, 17px)/1.4 var(--cr-ui);
+  color: #f2f5fa;
+  letter-spacing: 0;
+  text-wrap: balance;
+  text-shadow: inherit;
+}
+#desk .lamp-readout .city-f {
+  order: -1;
+  margin: 0;
+  color: #ffe1bc;
+  font: 500 13px/1.4 var(--cr-mono);
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: inherit;
+}
+#desk .lamp-readout.browsing,
+#desk .cr-sign:focus-visible ~ .cr-hud .lamp-readout { opacity: 1; }
+#desk .cr-sign:focus-visible ~ .cr-hud .city-t { font-weight: 650; }
+@media (max-width: 600px) {
+  #desk .lamp-readout { top: calc(100% + 38px); max-width: calc(100vw - 40px); }
+}

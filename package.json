@@ -1,0 +1,21 @@
+{
+  "name": "mimei",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cyberpunk desk for learning Roblox Luau from zero",
+  "scripts": {
+    "serve": "./serve.sh",
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "report": "npx playwright show-report",
+    "smoke": "python3 tools/browsercheck.py",
+    "lint:content": "python3 tools/lint_lessons.py",
+    "lint:css": "python3 tools/lint_css.py",
+    "shots": "python3 tools/shots.py"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.64.1"
+  },
+  "license": "SEE LICENSE IN LICENSE.md"
+}

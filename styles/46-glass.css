@@ -1,0 +1,32 @@
+/* The opening is one move. Do not play the study's separate arrival over it. */
+#leap.city-glass { background: transparent; }
+#leap.city-glass canvas { display: block; width: 100%; height: 100%; }
+#desk .m.tl { text-shadow: 0 1px 4px #07101b, 0 1px 10px #07101b; }
+#desk .ws button { color: #c8d9e8; }
+#desk .ws button.on, #desk .ws button:hover { color: var(--cr-fg); }
+
+/* Narrow rehearsal desks need enough room below the window for a real,
+   wrapping sign. The app's older no-outline layout still reserves a column. */
+@media (max-width: 760px) {
+  #desk .city-t { font-size: clamp(21px, 5.3vw, 27px); }
+  #desk .city-f { letter-spacing: .11em; line-height: 1.45; }
+  #desk .city-tag { padding: 10px 4px 0; }
+  #desk .cr-clock { font-size: clamp(32px, 9vw, 48px); }
+  #desk .ws { gap: 12px; }
+}
+body[data-ws='2'] #study.study.no-outline .rd-body { grid-template-columns: minmax(0, 1fr); }
+body[data-ws='2'] #study.no-outline .rd-head { left: 0; gap: 10px; }
+body[data-ws='2'] #study.no-outline .st-scroll { grid-column: 1; }
+body[data-ws='2'] #study.no-outline .doc { padding: 24px 18px; }
+body[data-ws='2'] #study.no-outline .doc .quest-head { grid-template-columns: minmax(0, 1fr); }
+body[data-ws='2'] #study.no-outline .doc :is(h1, .qh-info) { grid-column: 1; }
+body[data-ws='2'] #study.no-outline .qh-num { display: none; }
+@media (max-width: 980px) {
+  body[data-ws='2'] #study.study .doc { padding-inline: 18px; }
+  body[data-ws='2'] #study.study .quest-head { column-gap: 16px; }
+  body[data-ws='2'] #study.study .qh-info { min-width: 0; }
+  body[data-ws='2'] #study.study .qh-info dl { grid-template-columns: 13ch minmax(0, 1fr); }
+  body[data-ws='2'] #study.study .qh-info dd { overflow-wrap: anywhere; }
+  body[data-ws='2'] #study.study .qh-num { grid-template-columns: repeat(var(--cols, 1), 10px); grid-auto-rows: 9px; }
+  body[data-ws='2'] #study.study .doc .kicker .cmd { white-space: normal; overflow-wrap: anywhere; }
+}

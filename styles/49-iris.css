@@ -1,0 +1,74 @@
+/* Only lesson glass changes. The desk and the opening canvas keep their light. */
+body[data-ws="2"][data-iris] {
+  --ink: #100d21;
+  --win: rgba(8, 12, 26, .76);
+  --win2: rgba(8, 12, 24, .71);
+  --blk: rgba(8, 12, 23, .86);
+  --box: rgba(3, 6, 17, .50);
+  --lab: #111528;
+  --dim: #aeb9d0;
+  --fg: #f6f7ff;
+  --fg-2: #dce2ef;
+  --fg-3: #c0c9dc;
+  --fg-4: #aab7d1;
+  --faint: #b1bdd5;
+  --sage: #b6c8e8;
+  --sage-f: #a7cdde;
+  --on-sage: var(--ink);
+  --steel: #b6adf9;
+  --cyan: #91dce9;
+  --hot: #b29aff;
+  --hot-t: #c6b6ff;
+  --glow: rgba(132, 103, 251, .38);
+  --ln: rgba(180, 200, 242, .28);
+  --tint: rgba(147, 167, 233, .14);
+  --tint2: rgba(147, 167, 233, .08);
+}
+/* The study normally reinstates its own translucent text and white bloom. */
+body[data-iris] #study.study {
+  --fg: inherit;
+  --fg-2: inherit;
+  --fg-3: inherit;
+  --fg-4: inherit;
+  --dim: inherit;
+  --faint: inherit;
+  --glow: inherit;
+  --text: var(--fg-2);
+}
+body[data-ws="2"][data-iris] ::selection { background: var(--hot); color: var(--ink); }
+body[data-iris] #study .rd-head {
+  background: linear-gradient(111deg, #b6acff, #a88dff 32%, #bda4ff 61%, #c8c9ff 72%,
+    #ccefff 74%, #afb5ff 75%, #aa91fa 91%, #c6b1ff);
+  box-shadow: inset 0 1px rgba(235, 246, 255, .64), 0 5px 24px -8px var(--glow);
+}
+body[data-iris] #study .st-scroll {
+  border-image: linear-gradient(169deg, #c1b6ff, #957cff 16%, #81cce9 31%,
+    #8b82ed 33%, #7662cb 53%, #b9a2ff 76%, #93d9f4 97%) 1;
+  box-shadow: inset 0 1px 0 rgba(225, 236, 255, .35), 0 6px 28px -10px var(--glow);
+}
+#study .rd-head .rd-sbtn:hover { background: rgba(255,255,255,.22); }
+@media (max-width: 640px) {
+  body[data-ws="2"] #study .rd-head .rd-sbtn { padding-inline: 9px; }
+}
+body[data-iris] #study .rd-head .rd-sbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+body[data-iris] #study .ro-list :is(.ro-step,.ro-title)[aria-current]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -3px;
+}
+body[data-iris] #study .rd-map .b i { background: rgba(159, 139, 255, .12); }
+body[data-iris] #study .qh-num { --cols: 1; filter: drop-shadow(1px 4px 12px var(--glow)); }
+body[data-iris] #study .qh-num i.sh { opacity: .34; }
+
+/* One actual reflection from the Fold, spanning the lit cells in the
+   existing eight-row number. Older engines keep the solid iris cells. */
+@supports (z-index: sibling-index()) {
+  body[data-iris] #study .qh-num i.on {
+    --cell: calc(sibling-index() - 1);
+    --x: mod(var(--cell), var(--cols));
+    --y: round(down, calc(var(--cell) / var(--cols)), 1);
+    background: #6635c2 url('../assets/city/facet.png') no-repeat;
+    background-size: calc(100% * var(--cols)) 800%;
+    background-position: calc(100% * var(--x) / (var(--cols) - 1)) calc(100% * var(--y) / 7);
+    background-blend-mode: screen;
+  }
+}

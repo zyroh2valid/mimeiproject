@@ -1,0 +1,163 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   MIMEI · 35 DESK
+   Workspace 1 is the desk: the city at night (src/ui/desktop.js,
+   src/desk/city.js). The picture is the whole screen and nothing lies over
+   it: no halo, no bands, no panels. The only words are the clock (top
+   right, always), the 未 mark with the four workspaces (top left, up with
+   the mouse) and the lesson's bracket and name on its unit's window (up
+   with the mouse or a key).
+
+   No accent colour: white on the city. Inter for the clock and the name,
+   IBM Plex Mono for the small capitals. --u scales the words with the
+   screen (set by the desk, 0.8–1.2).
+
+   The fades run on the desk's own clock (inline opacity), not on CSS
+   transitions, so a film of the desk is frame-exact. The site's bar,
+   wallpaper and screen effects step aside on this workspace.
+
+   New class names here start with cr- or city-. The shell has its own
+   classes (.goal, .live, .m in the menu): keep new ones clear of them.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── the shell: the desk owns the whole screen ───────────────────────────── */
+body[data-ws="1"] { --bar-h: 0px; }
+body[data-ws="1"] #bar,
+body[data-ws="1"] #wall,
+body[data-ws="1"] .fx-layers { display: none; }
+body[data-ws="1"] #shell { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+body[data-ws="1"] #seat { overflow: hidden; }
+/* peek ("wallpaper only") on the desk: the picture stays, the words go */
+body.peek[data-ws="1"] #shell { opacity: 1; pointer-events: auto; }
+body.peek #desk .cr-hud,
+body.peek #desk .cr-menu { visibility: hidden; }
+
+#desk.cr {
+  --cr-ink: #05070c;
+  --cr-fg: #f2f5fa;
+  --cr-dim: rgba(228, 234, 244, .66);
+  --cr-faint: rgba(228, 234, 244, .38);
+  --cr-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cr-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --u: 1;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  background: var(--cr-ink);
+  color: var(--cr-fg);
+  font-family: var(--cr-ui);
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+body[data-ws="1"] #desk.cr { display: block; position: fixed; inset: 0; }
+#desk.cr[hidden] { display: none !important; }
+#desk.cr.cr-idle, #desk.cr.cr-idle * { cursor: none !important; }
+
+/* ── the world: the city and the marks on it (desk/city.js) ──────────────── */
+#desk .cr-world,
+#desk .cr-backs,
+#desk .cr-fronts { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#desk .cr-world { contain: strict; transform-origin: 50% 78%; }
+
+/* ── the lesson's button: a real button laid over the bracket and the name ── */
+#desk .cr-sign {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  width: 0; height: 0; margin: 0; padding: 0; border: 0; border-radius: 0;
+  background: transparent; color: transparent; cursor: pointer;
+  appearance: none; -webkit-appearance: none; -webkit-tap-highlight-color: transparent;
+}
+#desk .cr-sign:focus, #desk .cr-sign:focus-visible { outline: none; box-shadow: none; }
+#desk .cr-ring { position: absolute; left: 0; top: 0; z-index: 2; overflow: visible; pointer-events: none; opacity: 0; }
+#desk .cr-ring polygon {
+  fill: none; stroke: rgba(242, 245, 250, .92); stroke-width: 2; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px rgba(160, 196, 255, .55));
+}
+#desk .cr-sign:focus-visible + .cr-ring { opacity: 1; }
+#desk.leaping .cr-sign, #desk.leaping .cr-ring { visibility: hidden; }
+/* without the city (the pictures did not load) the sign's words are a plain button in the middle */
+#desk.no-world .cr-sign {
+  left: 50% !important; top: 46% !important; width: auto !important; height: auto !important;
+  transform: translate(-50%, -50%) !important; clip-path: none !important;
+  padding: 18px 26px; border: 1px solid rgba(242, 245, 250, .3); border-radius: 14px;
+  background: rgba(8, 12, 20, .5); color: var(--cr-fg);
+  font: 500 14px/1.6 var(--cr-mono); letter-spacing: .08em; text-transform: uppercase;
+}
+#desk.no-world .cr-sign:focus-visible { outline: 2px solid var(--cr-fg); outline-offset: 4px; }
+#desk.no-world #cr-say {
+  position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal;
+}
+#desk.no-world .cr-ring { display: none; }
+
+#desk button { font: inherit; color: inherit; }
+
+/* ── the clock: the one thing always on the picture, with nothing behind it ── */
+#desk .cr-hud {
+  position: absolute; z-index: 3; right: calc(44px * var(--u)); top: calc(38px * var(--u));
+  text-align: right; pointer-events: none; isolation: isolate; color: var(--cr-fg);
+}
+#desk .cr-clock {
+  font: 300 calc(66px * var(--u))/1 var(--cr-ui); letter-spacing: .01em; font-variant-numeric: tabular-nums;
+}
+
+/* ── the workspace switch: comes up with the mouse, Esc or Tab ───────────── */
+#desk .cr-menu { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; }
+#desk .m { position: absolute; color: var(--cr-fg); pointer-events: none; }
+#desk .cr-menu.cr-live .m { pointer-events: auto; }
+
+/* top left: the mark and the four workspaces */
+#desk .m.tl { left: calc(44px * var(--u)); top: calc(38px * var(--u)); }
+#desk .brand { display: flex; align-items: center; gap: calc(14px * var(--u)); }
+#desk .brand img { display: block; width: auto; height: calc(38px * var(--u)); }
+#desk .brand span { font: 600 max(11px, calc(13px * var(--u)))/1 var(--cr-ui); letter-spacing: .56em; }
+#desk .ws { display: flex; gap: calc(18px * var(--u)); margin-top: calc(22px * var(--u)); }
+#desk .ws button {
+  margin: 0; padding: 0 0 6px; border: 0; border-bottom: 1px solid transparent; background: none; cursor: pointer;
+  font: 500 max(11px, calc(11px * var(--u)))/1 var(--cr-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cr-faint);
+}
+#desk .ws button:hover { color: var(--cr-fg); }
+#desk .ws button.on { color: var(--cr-fg); border-bottom-color: rgba(242, 245, 250, .8); cursor: default; }
+
+/* ── the curtains: the desk's own fade, and the leap into a lesson ───────── */
+#desk .cr-fade { position: absolute; inset: 0; z-index: 9; background: #000; pointer-events: none; }
+#leap { position: fixed; inset: 0; z-index: 95; background: #000; opacity: 0; pointer-events: none; }
+#leap.on { pointer-events: auto; }
+
+/* ── the start-up is a black curtain: the desk fades in under it ─────────── */
+#boot { background: #05070c; transition: opacity 400ms linear, visibility 0s linear 400ms; }
+body[data-ws="1"]:not(.booting) #boot { transition: none; }
+#boot .boot-in { width: min(560px, 86vw); text-align: center; }
+#boot-log { min-height: 0; color: rgba(228, 234, 244, .66); font: 500 12px/1.8 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .08em; }
+
+/* ── small screens keep working ──────────────────────────────────────────── */
+@media (max-width: 760px) {
+  #desk .m.tl { left: 20px; }
+  #desk .cr-hud { right: 20px; }
+}
+
+@media print {
+  #desk.cr, #leap { display: none !important; }
+}
+
+/* ── the city (desk/city.js): the picture, and the marks that say where you are in the course ── */
+/* both are right-aligned and at least 16:10 wide (city.js fit()): on a narrower desk the left of the city is cropped */
+#desk .city-host, #desk .city-marks { position: absolute; top: 0; bottom: 0; right: 0; width: 100%; }
+#desk .city-host canvas { display: block; width: 100%; height: 100%; }
+#desk .city-marks { pointer-events: none; }
+#desk .city-marks > * { position: absolute; left: 0; top: 0; }
+#desk .city-br { width: 1px; height: 1px; overflow: visible; }
+#desk .city-br path { fill: none; stroke: rgba(244, 248, 252, .95); stroke-width: 1.5; filter: drop-shadow(0 0 4px rgba(160, 210, 255, .8)); }
+#desk .city-lead { height: 1px; background: linear-gradient(90deg, rgba(242, 245, 250, .8), rgba(242, 245, 250, .45)); transform-origin: 0 50%; }
+#desk .city-tag { text-align: center; white-space: normal; text-wrap: balance; color: #f2f5fa; padding: 14px 18px 0; border-top: 1px solid rgba(242, 245, 250, .8); }
+#desk .city-t { font: 300 clamp(26px, 3.9vh, 44px)/1.15 var(--cr-ui); letter-spacing: .01em; text-shadow: 0 0 22px rgba(2, 8, 14, .9), 0 0 3px rgba(2, 8, 14, .9); }
+#desk .city-f { margin-top: .9vh; font: 500 clamp(11px, 1.15vh, 12.5px)/1.5 var(--cr-mono); letter-spacing: .22em; text-transform: uppercase; color: #cfe3ee; text-shadow: 0 0 12px rgba(2, 8, 14, .95); }
+/* under the pointer or the keyboard the bracket and the two fine lines take the lamp's colour */
+#desk .city-marks.on .city-br path { stroke: #ffd9b0; filter: drop-shadow(0 0 6px rgba(255, 180, 107, .95)); }
+#desk .city-marks.on .city-tag { border-top-color: #ffd9b0; }
+#desk .city-marks.on .city-lead { background: linear-gradient(90deg, #ffd9b0, rgba(255, 217, 176, .55)); }
+#desk.no-world .city-marks { display: none; }
+/* the picture could not be shown as the desk draws it: the plain button, over the picture where the browser can still load it */
+#desk.no-world .cr-world { background: #05070c url('../assets/city/city.webp') center / cover no-repeat; }
